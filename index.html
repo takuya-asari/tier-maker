@@ -1,0 +1,108 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+    <head>
+        <title>TierListMaker</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- 自作CSS -->
+        <link href="./assets/css/style.css" rel="stylesheet">
+
+     <!-- JS -->
+        <script src="./assets/js/lz-string.min.js"></script>
+        <script src="./assets/js/html2canvas.min.js" defer></script>
+        <script src="./assets/js/utils.js" defer></script>
+        <script src="./assets/js/export2image.js" defer></script>
+        <script src="./assets/js/saveModal.js" defer></script>
+        <script src="./assets/js/tier-table.js" defer></script>
+        <script src="./assets/js/main.js" defer></script>
+        <script src="./assets/js/DragDropTouch.min.js" defer></script>
+    </head>
+    <body>
+
+        <main class="container">
+            
+            <!-- 【1つ目の塊】Tier表 ＋ 画像プール ＝ プレイカード -->
+            <div class="main-card">
+                
+                <!-- Tier表エリア -->
+                <div class="tier-board" id="tableBody">
+                    
+                    <!-- SSランク -->
+                    <div class="tier-row">
+                        <div class="tier-badge rank-ss">SSランク</div>
+                        <div class="tier-drop-zone" id="tier-ss"></div>
+                    </div>
+
+                    <!-- Sランク -->
+                    <div class="tier-row">
+                        <div class="tier-badge rank-s">Sランク</div>
+                        <div class="tier-drop-zone" id="tier-s"></div>
+                    </div>
+
+                    <!-- Aランク -->
+                    <div class="tier-row">
+                        <div class="tier-badge rank-a">Aランク</div>
+                        <div class="tier-drop-zone" id="tier-a"></div>
+                    </div>
+
+                    <!-- Bランク -->
+                    <div class="tier-row">
+                        <div class="tier-badge rank-b">Bランク</div>
+                        <div class="tier-drop-zone" id="tier-b"></div>
+                    </div>
+
+                    <!-- Cランク -->
+                    <div class="tier-row">
+                        <div class="tier-badge rank-c">Cランク</div>
+                        <div class="tier-drop-zone" id="tier-c"></div>
+                    </div>
+
+                </div>
+
+                <!-- 画像プールエリア -->
+                <div class="pool-section">
+                    <p class="guide-text">👇 下の画像をランクの場所へドラッグ＆ドロップしてね！</p>
+                    <div id="imagePool" class="image-pool">
+                        <!-- JSでここに画像が読み込まれます -->
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- 【2つ目の塊】URL共有 ＋ 画像保存 ＝ アクションカード -->
+            <div class="main-card">
+                
+                <!-- 1. URLを友達に送ってみんなで遊ぶ -->
+                <div class="share-box">
+                    <p class="share-title">＼ 友達と一緒にTier表を遊ぼう！ ／</p>
+                    <p class="share-desc">このURLを友達に送って、みんなで作ってワイワイ話そう！</p>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-line" id="share-line">LINEで教える</button>
+                        <button type="button" class="btn btn-insta" id="share-insta">インスタ</button>
+                        <button type="button" class="btn btn-x" id="share-x">Xで共有</button>
+                        <button type="button" class="btn btn-copy" id="share-copy">URLをコピー</button>
+                    </div>
+                </div>
+
+                <!-- 2. 画像保存ボタン -->
+                <div class="save-box">
+                    <button type="button" class="btn btn-save" id="btn-export">
+                        作ったTier表を画像で保存する
+                    </button>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- 内部処理用（非表示） -->
+        <div id="addContentModal" style="display:none;">
+            <input type="file" id="formFile">
+            <button type="button" id="addContentModalSaveBtn"></button>
+        </div>
+
+    </body>
+</html>
